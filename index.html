@@ -1,16 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World</title>
-  </head>
-  <body>
-    <h1>Hello, World!</h1>
-    <p>My first GitHub Pages site is live.</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ordinarychild — Games</title>
+  <style>
+    :root {
+      --bg: #040b07;
+      --panel: rgba(14, 20, 22, 0.9);
+      --panel-hover: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-bright: rgba(52, 211, 153, 0.45);
+      --text: #f1f5f9;
+      --muted: #8492a6;
+      --green: #34d399;
+      --accent: #38bdf8;
+      --gold: #facc15;
+    }
 
-    <li>Game 1</li>
-    <li> Game 2</li>
-  </body>
-  
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(52, 211, 153, 0.09), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--green);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      background: rgba(52, 211, 153, 0.07);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-bright);
+      background: var(--panel-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .play {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .card.placeholder {
+      border-style: dashed;
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .card.placeholder:hover {
+      transform: none;
+      border-color: var(--border);
+      background: var(--panel);
+    }
+
+    footer {
+      margin-top: 48px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">Game Arcade</span>
+      <h1>ordinarychild</h1>
+      <p>Browser games built right here. Pick one and play.</p>
+    </header>
+
+    <section class="grid" id="game-grid" aria-label="Games"></section>
+
+    <footer>
+      Hosted on <a href="https://github.com/ordinarychild/ordinarychild.github.io" target="_blank" rel="noopener">GitHub Pages</a>.
+    </footer>
+  </main>
+
+  <script>
+    // Add new games to this list. Each entry links to its subfolder.
+    const games = [
+      {
+        title: "10 Million Pixels",
+        path: "10millionpounds/",
+        tag: "Canvas",
+        description: "Launch balls, break pixels, and chase massive chains.",
+      },
+    ];
+
+    const grid = document.getElementById("game-grid");
+
+    for (const game of games) {
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = game.path;
+      card.innerHTML = `
+        <div class="card-top">
+          <h2>${game.title}</h2>
+          <span class="tag">${game.tag}</span>
+        </div>
+        <p>${game.description}</p>
+        <span class="play">Play &rarr;</span>
+      `;
+      grid.appendChild(card);
+    }
+
+    const soon = document.createElement("div");
+    soon.className = "card placeholder";
+    soon.innerHTML = `
+      <div class="card-top">
+        <h2>More games coming soon</h2>
+      </div>
+      <p>Drop a new subfolder into the repo and add an entry to <code>games</code> in <code>index.html</code>.</p>
+    `;
+    grid.appendChild(soon);
+  </script>
+</body>
 </html>
