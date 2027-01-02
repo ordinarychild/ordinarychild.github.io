@@ -1477,6 +1477,13 @@
     const settingsBtn = document.getElementById('settings-btn');
     const settingsMenu = document.getElementById('settings-menu');
 
+    function safeGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
     // --- User Settings (saved in localStorage) ---
     const SETTINGS_KEY = 'krillion_settings';
     const DEFAULT_SETTINGS = {
@@ -1490,14 +1497,14 @@
     };
     let settings = { ...DEFAULT_SETTINGS };
     try {
-      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      const saved = JSON.parse(safeGet(SETTINGS_KEY) || '{}');
       if (saved && typeof saved === 'object') {
         settings = { ...DEFAULT_SETTINGS, ...saved };
       }
     } catch (e) {}
 
     function saveSettings() {
-      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+      safeSet(SETTINGS_KEY, JSON.stringify(settings));
     }
 
     const nightStars = Array.from({ length: 64 }, () => ({
@@ -1697,9 +1704,9 @@
 
     function getPR() {
       return {
-        depth: Number(localStorage.getItem(PR_DEPTH_KEY) || 0),
-        score: Number(localStorage.getItem(PR_SCORE_KEY) || 0),
-        runs: Number(localStorage.getItem(RUNS_KEY) || 0)
+        depth: Number(safeGet(PR_DEPTH_KEY) || 0),
+        score: Number(safeGet(PR_SCORE_KEY) || 0),
+        runs: Number(safeGet(RUNS_KEY) || 0)
       };
     }
 
@@ -1716,7 +1723,7 @@
 
     function getSeenSet() {
       try {
-        return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'));
+        return new Set(JSON.parse(safeGet(SEEN_KEY) || '[]'));
       } catch (e) {
         return new Set();
       }
@@ -1724,7 +1731,7 @@
 
     function saveSeenSet(set) {
       try {
-        localStorage.setItem(SEEN_KEY, JSON.stringify([...set]));
+        safeSet(SEEN_KEY, JSON.stringify([...set]));
       } catch (e) {}
     }
 
@@ -2354,13 +2361,13 @@
       resultCard.classList.remove('visible');
 
       const pr = getPR();
-      localStorage.setItem(RUNS_KEY, String(pr.runs + 1));
+      safeSet(RUNS_KEY, String(pr.runs + 1));
       let newRecordLine = '';
       if (totalDepth > pr.depth || totalScore > pr.score) {
         const oldDepth = pr.depth;
         const newBestDepth = Math.max(pr.depth, totalDepth);
-        localStorage.setItem(PR_DEPTH_KEY, String(newBestDepth));
-        localStorage.setItem(PR_SCORE_KEY, String(Math.max(pr.score, totalScore)));
+        safeSet(PR_DEPTH_KEY, String(newBestDepth));
+        safeSet(PR_SCORE_KEY, String(Math.max(pr.score, totalScore)));
         const unlockedSkin = WOMBAT_SKINS.find(s => s.unlock > oldDepth && s.unlock <= newBestDepth);
         newRecordLine = `<div style="color:#d1b54f;font-size:10px;margin-bottom:6px;">NEW PERSONAL RECORD!</div>` +
           (unlockedSkin ? `<div style="color:#7fe0ff;font-size:9px;margin-bottom:6px;">SKIN UNLOCKED: ${unlockedSkin.name.toUpperCase()}!</div>` : '');
@@ -2746,7 +2753,7 @@
       { id: 'golden',   name: 'Golden',   unlock: 7000, ear: '#9e7f1b', body: '#d1b54f', edge: '#b8982c', top: '#f5dc78', nose: '#4f3b08', eye: '#2e2104', glint: '#fffce0', belly: '#b09128', leg: '#826712', glow: 'filter:drop-shadow(0 0 9px rgba(209,181,79,0.85))', sparkle: true }
     ];
 
-    let activeSkinId = localStorage.getItem(SKIN_KEY) || 'classic';
+    let activeSkinId = safeGet(SKIN_KEY) || 'classic';
     let previewSkinOverride = null;
 
     function getActiveSkin() {
@@ -2769,7 +2776,7 @@
           btn.addEventListener('click', () => {
             previewSkinOverride = null;
             activeSkinId = s.id;
-            localStorage.setItem(SKIN_KEY, s.id);
+            safeSet(SKIN_KEY, s.id);
             wombatPose = ''; // force sprite refresh
             setWombatSprite(false, 'rest');
             renderSkinsMenu();
