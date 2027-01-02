@@ -371,54 +371,24 @@
       animation: pop-in 0.22s steps(4, end);
     }
 
-    /* Compact pixelated question box with pixelated rounded corners */
+    /* Smooth rounded borderless very dark blue prompt box */
     .question-box-wrap {
       pointer-events: auto;
       width: min(500px, 88vw);
-      filter: drop-shadow(0 6px 0 rgba(2, 8, 18, 0.78));
+      filter: drop-shadow(0 10px 24px rgba(2, 8, 18, 0.55));
     }
 
     .question-box-border {
-      background: color-mix(in srgb, #245b82 calc((1 - var(--depth) * 0.65) * 100%), #071726);
-      padding: 4px;
-      clip-path: polygon(
-        12px 0, calc(100% - 12px) 0,
-        calc(100% - 12px) 4px, calc(100% - 8px) 4px,
-        calc(100% - 8px) 8px, calc(100% - 4px) 8px,
-        calc(100% - 4px) 12px, 100% 12px,
-        100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px),
-        calc(100% - 4px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
-        calc(100% - 8px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px),
-        calc(100% - 12px) 100%, 12px 100%,
-        12px calc(100% - 4px), 8px calc(100% - 4px),
-        8px calc(100% - 8px), 4px calc(100% - 8px),
-        4px calc(100% - 12px), 0 calc(100% - 12px),
-        0 12px, 4px 12px,
-        4px 8px, 8px 8px,
-        8px 4px, 12px 4px
-      );
+      background: transparent;
+      padding: 0;
+      border-radius: 16px;
     }
 
     .question-box-inner {
-      background: color-mix(in srgb, #061c36 calc((1 - var(--depth) * 0.8) * 100%), #01050c); /* deep dark blue */
+      background: color-mix(in srgb, #041326 calc((1 - var(--depth) * 0.72) * 100%), #01050c); /* very dark blue */
       padding: 16px 20px 18px;
       text-align: center;
-      clip-path: polygon(
-        10px 0, calc(100% - 10px) 0,
-        calc(100% - 10px) 4px, calc(100% - 6px) 4px,
-        calc(100% - 6px) 6px, calc(100% - 4px) 6px,
-        calc(100% - 4px) 10px, 100% 10px,
-        100% calc(100% - 10px), calc(100% - 4px) calc(100% - 10px),
-        calc(100% - 4px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px),
-        calc(100% - 6px) calc(100% - 4px), calc(100% - 10px) calc(100% - 4px),
-        calc(100% - 10px) 100%, 10px 100%,
-        10px calc(100% - 4px), 6px calc(100% - 4px),
-        6px calc(100% - 6px), 4px calc(100% - 6px),
-        4px calc(100% - 10px), 0 calc(100% - 10px),
-        0 10px, 4px 10px,
-        4px 6px, 6px 6px,
-        6px 4px, 10px 4px
-      );
+      border-radius: 13px;
     }
 
     .prompt-counter {
@@ -513,18 +483,16 @@
       letter-spacing: 0.04em;
       text-align: left;
       color: #eaf6ff;
-      background: color-mix(in srgb, rgba(6, 26, 52, 0.92) calc((1 - var(--depth) * 0.8) * 100%), rgba(1, 5, 12, 0.96));
-      border: 3px solid color-mix(in srgb, #7ad2ff calc((1 - var(--depth) * 0.62) * 100%), #102a42);
-      box-shadow:
-        0 0 0 3px #031021,
-        0 7px 0 rgba(2, 8, 18, 0.78);
+      background: color-mix(in srgb, rgba(4, 19, 38, 0.94) calc((1 - var(--depth) * 0.72) * 100%), rgba(1, 5, 12, 0.96));
+      border: none;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(2, 8, 18, 0.5);
       outline: none;
       user-select: text;
     }
 
     #answer-input:focus {
-      border-color: #b4e8ff;
-      background: rgba(9, 34, 66, 0.95);
+      background: rgba(6, 26, 52, 0.96);
     }
 
     #answer-input.shake {
@@ -5030,15 +4998,9 @@ window.KRILLION_QUESTIONS.push(
     const SKIN_KEY = 'krillion_wombat_skin';
     const WOMBAT_SKINS = [
       { id: 'classic',  name: 'Classic',  unlock: 0,    ear: '#6b4528', body: '#9c6b45', edge: '#825634', top: '#b38057', nose: '#3a2312', eye: '#1c1108', glint: '#e8dfd5', belly: '#7d5333', leg: '#59381f', glow: '' },
-      { id: 'trench',   name: 'Trench',   unlock: 3000, ear: '#16354d', body: '#23597a', edge: '#1b4561', top: '#4a9fd1', nose: '#091b29', eye: '#7fe0ff', glint: '#ffffff', belly: '#15364d', leg: '#0f2536', glow: 'filter:drop-shadow(0 0 8px rgba(74,185,255,0.7))' },
       { id: 'burrow',   name: 'Crystal',  unlock: 4000, ear: '#4a2915', body: '#734124', edge: '#593018', top: '#9c6038', nose: '#261308', eye: '#6ee7b7', glint: '#ffffff', belly: '#4a2a16', leg: '#331c0e', glow: 'filter:drop-shadow(0 0 8px rgba(110,231,183,0.65))' },
-      { id: 'obsidian', name: 'Obsidian', unlock: 5000, ear: '#14171d', body: '#222730', edge: '#171b22', top: '#3a4250', nose: '#0a0c10', eye: '#d92626', glint: '#ff9e9e', belly: '#181c24', leg: '#0e1014', glow: 'filter:drop-shadow(0 0 8px rgba(217,38,38,0.65))' },
       { id: 'frost',    name: 'Frost',    unlock: 6000, ear: '#5a7e99', body: '#9bc4e0', edge: '#78a5c4', top: '#d6ecfa', nose: '#2b475e', eye: '#0b2236', glint: '#ffffff', belly: '#759ebd', leg: '#4c6e87', glow: 'filter:drop-shadow(0 0 8px rgba(180,230,255,0.75))' },
-      { id: 'golden',   name: 'Golden',   unlock: 7000, ear: '#9e7f1b', body: '#d1b54f', edge: '#b8982c', top: '#f5dc78', nose: '#4f3b08', eye: '#2e2104', glint: '#fffce0', belly: '#b09128', leg: '#826712', glow: 'filter:drop-shadow(0 0 9px rgba(209,181,79,0.85))', sparkle: true },
-      { id: 'galaxy',   name: 'Galaxy',   unlock: 0,    ear: '#2b1b54', body: '#4a3085', edge: '#3a246b', top: '#8e6ce6', nose: '#160d2b', eye: '#fff5b8', glint: '#e0d4ff', belly: '#2d1c57', leg: '#1b0f38', glow: 'filter:drop-shadow(0 0 9px rgba(142,108,230,0.85))' },
-      { id: 'sakura',   name: 'Sakura',   unlock: 0,    ear: '#b55b7a', body: '#e899b5', edge: '#d47c9c', top: '#ffd1e1', nose: '#5c283b', eye: '#260e17', glint: '#fff2f7', belly: '#c46f8e', leg: '#8c3f5b', glow: 'filter:drop-shadow(0 0 8px rgba(255,182,210,0.75))' },
-      { id: 'emerald',  name: 'Emerald',  unlock: 0,    ear: '#18593c', body: '#2c9466', edge: '#227550', top: '#6be0aa', nose: '#0c2e1f', eye: '#071c13', glint: '#e8fff4', belly: '#1c6b48', leg: '#0f422b', glow: 'filter:drop-shadow(0 0 8px rgba(107,224,170,0.75))' },
-      { id: 'ghost',    name: 'Ghost',    unlock: 0,    ear: '#7ea2b8', body: '#c4e0f0', edge: '#9fc4db', top: '#f0f9ff', nose: '#436073', eye: '#0d2230', glint: '#ffffff', belly: '#8cb2c9', leg: '#5a7e94', glow: 'opacity:0.82;filter:drop-shadow(0 0 10px rgba(190,235,255,0.85))' }
+      { id: 'golden',   name: 'Golden',   unlock: 7000, ear: '#9e7f1b', body: '#d1b54f', edge: '#b8982c', top: '#f5dc78', nose: '#4f3b08', eye: '#2e2104', glint: '#fffce0', belly: '#b09128', leg: '#826712', glow: 'filter:drop-shadow(0 0 9px rgba(209,181,79,0.85))', sparkle: true }
     ];
 
     let activeSkinId = safeGet(SKIN_KEY) || 'classic';
@@ -5056,24 +5018,20 @@ window.KRILLION_QUESTIONS.push(
       skinsMenu.innerHTML = '';
       for (const s of WOMBAT_SKINS) {
         const unlocked = prDepth >= s.unlock;
-        const active = getActiveSkin().id === s.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'skin-btn' + (active ? ' active' : '');
-        btn.innerHTML = `<span>${s.name}</span><span>${active ? 'ON' : (unlocked ? 'USE' : 'TEST')}</span>`;
-        btn.addEventListener('click', () => {
-          if (unlocked) {
+        btn.className = 'skin-btn' + (unlocked ? '' : ' locked') + (getActiveSkin().id === s.id ? ' active' : '');
+        btn.innerHTML = `<span>${s.name}</span><span>${unlocked ? (getActiveSkin().id === s.id ? 'ON' : 'USE') : `${s.unlock / 1000}k`}</span>`;
+        if (unlocked) {
+          btn.addEventListener('click', () => {
             previewSkinOverride = null;
             activeSkinId = s.id;
             safeSet(SKIN_KEY, s.id);
-          } else {
-            previewSkinOverride = s;
-          }
-          companionWombat.classList.add('visible');
-          wombatPose = ''; // force sprite refresh
-          setWombatSprite(false, 'rest');
-          renderSkinsMenu();
-        });
+            wombatPose = ''; // force sprite refresh
+            setWombatSprite(false, 'rest');
+            renderSkinsMenu();
+          });
+        }
         skinsMenu.appendChild(btn);
       }
     }
@@ -5297,20 +5255,10 @@ window.KRILLION_QUESTIONS.push(
 
       // Optional subtle skin flair on top of the exact adorable wombat shape
       let extra = '';
-      if (sk.id === 'trench') {
-        extra = `<rect x="1" y="5" width="2" height="1" fill="#7fe0ff"/><rect x="1" y="5" width="1" height="1" fill="#ffffff"/>`;
-      } else if (sk.id === 'burrow') {
+      if (sk.id === 'burrow') {
         extra = `<rect x="12" y="0" width="2" height="2" fill="#6ee7b7"/><rect x="14" y="1" width="1" height="1" fill="#d1fae5"/>`;
-      } else if (sk.id === 'obsidian') {
-        extra = `<rect x="11" y="0" width="1" height="2" fill="#d92626"/><rect x="13" y="1" width="1" height="1" fill="#d92626"/>`;
       } else if (sk.id === 'golden' || gold) {
         extra = `<rect x="17" y="0" width="1" height="3" fill="#fff5b8"/><rect x="16" y="1" width="3" height="1" fill="#fff5b8"/><rect x="6" y="0" width="3" height="1" fill="#ffd94a"/>`;
-      } else if (sk.id === 'galaxy') {
-        extra = `<rect x="16" y="0" width="1" height="1" fill="#fff5b8"/><rect x="12" y="2" width="1" height="1" fill="#7fe0ff"/><rect x="2" y="1" width="1" height="1" fill="#fff5b8"/>`;
-      } else if (sk.id === 'sakura') {
-        extra = `<rect x="15" y="1" width="1" height="1" fill="#ffe0eb"/><rect x="17" y="3" width="1" height="1" fill="#ff9ebb"/><rect x="2" y="2" width="1" height="1" fill="#ffd1e1"/>`;
-      } else if (sk.id === 'emerald') {
-        extra = `<rect x="8" y="0" width="1" height="2" fill="#4ade80"/><rect x="9" y="0" width="2" height="1" fill="#86efac"/>`;
       }
 
       const blendGlow = sk.glow
