@@ -2170,6 +2170,10 @@
       questionWrap.style.display = 'block';
       promptWrap.classList.remove('hidden');
       answerInput.focus();
+      requestAnimationFrame(() => answerInput.focus());
+      setTimeout(() => {
+        if (timerActive && !showingResult && !sinking) answerInput.focus();
+      }, 20);
     }
 
     function updateTimerUI() {
@@ -2575,6 +2579,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && showingResult && resultCard.classList.contains('visible')) {
+        e.preventDefault();
         nextBtn.click();
       }
     });
