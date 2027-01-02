@@ -2778,7 +2778,11 @@
       { id: 'burrow',   name: 'Crystal',  unlock: 4000, ear: '#4a2915', body: '#734124', edge: '#593018', top: '#9c6038', nose: '#261308', eye: '#6ee7b7', glint: '#ffffff', belly: '#4a2a16', leg: '#331c0e', glow: 'filter:drop-shadow(0 0 8px rgba(110,231,183,0.65))' },
       { id: 'obsidian', name: 'Obsidian', unlock: 5000, ear: '#14171d', body: '#222730', edge: '#171b22', top: '#3a4250', nose: '#0a0c10', eye: '#d92626', glint: '#ff9e9e', belly: '#181c24', leg: '#0e1014', glow: 'filter:drop-shadow(0 0 8px rgba(217,38,38,0.65))' },
       { id: 'frost',    name: 'Frost',    unlock: 6000, ear: '#5a7e99', body: '#9bc4e0', edge: '#78a5c4', top: '#d6ecfa', nose: '#2b475e', eye: '#0b2236', glint: '#ffffff', belly: '#759ebd', leg: '#4c6e87', glow: 'filter:drop-shadow(0 0 8px rgba(180,230,255,0.75))' },
-      { id: 'golden',   name: 'Golden',   unlock: 7000, ear: '#9e7f1b', body: '#d1b54f', edge: '#b8982c', top: '#f5dc78', nose: '#4f3b08', eye: '#2e2104', glint: '#fffce0', belly: '#b09128', leg: '#826712', glow: 'filter:drop-shadow(0 0 9px rgba(209,181,79,0.85))', sparkle: true }
+      { id: 'golden',   name: 'Golden',   unlock: 7000, ear: '#9e7f1b', body: '#d1b54f', edge: '#b8982c', top: '#f5dc78', nose: '#4f3b08', eye: '#2e2104', glint: '#fffce0', belly: '#b09128', leg: '#826712', glow: 'filter:drop-shadow(0 0 9px rgba(209,181,79,0.85))', sparkle: true },
+      { id: 'galaxy',   name: 'Galaxy',   unlock: 0,    ear: '#2b1b54', body: '#4a3085', edge: '#3a246b', top: '#8e6ce6', nose: '#160d2b', eye: '#fff5b8', glint: '#e0d4ff', belly: '#2d1c57', leg: '#1b0f38', glow: 'filter:drop-shadow(0 0 9px rgba(142,108,230,0.85))' },
+      { id: 'sakura',   name: 'Sakura',   unlock: 0,    ear: '#b55b7a', body: '#e899b5', edge: '#d47c9c', top: '#ffd1e1', nose: '#5c283b', eye: '#260e17', glint: '#fff2f7', belly: '#c46f8e', leg: '#8c3f5b', glow: 'filter:drop-shadow(0 0 8px rgba(255,182,210,0.75))' },
+      { id: 'emerald',  name: 'Emerald',  unlock: 0,    ear: '#18593c', body: '#2c9466', edge: '#227550', top: '#6be0aa', nose: '#0c2e1f', eye: '#071c13', glint: '#e8fff4', belly: '#1c6b48', leg: '#0f422b', glow: 'filter:drop-shadow(0 0 8px rgba(107,224,170,0.75))' },
+      { id: 'ghost',    name: 'Ghost',    unlock: 0,    ear: '#7ea2b8', body: '#c4e0f0', edge: '#9fc4db', top: '#f0f9ff', nose: '#436073', eye: '#0d2230', glint: '#ffffff', belly: '#8cb2c9', leg: '#5a7e94', glow: 'opacity:0.82;filter:drop-shadow(0 0 10px rgba(190,235,255,0.85))' }
     ];
 
     let activeSkinId = safeGet(SKIN_KEY) || 'classic';
@@ -2796,20 +2800,24 @@
       skinsMenu.innerHTML = '';
       for (const s of WOMBAT_SKINS) {
         const unlocked = prDepth >= s.unlock;
+        const active = getActiveSkin().id === s.id;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'skin-btn' + (unlocked ? '' : ' locked') + (getActiveSkin().id === s.id ? ' active' : '');
-        btn.innerHTML = `<span>${s.name}</span><span>${unlocked ? (getActiveSkin().id === s.id ? 'ON' : 'USE') : `${s.unlock / 1000}k`}</span>`;
-        if (unlocked) {
-          btn.addEventListener('click', () => {
+        btn.className = 'skin-btn' + (active ? ' active' : '');
+        btn.innerHTML = `<span>${s.name}</span><span>${active ? 'ON' : (unlocked ? 'USE' : 'TEST')}</span>`;
+        btn.addEventListener('click', () => {
+          if (unlocked) {
             previewSkinOverride = null;
             activeSkinId = s.id;
             safeSet(SKIN_KEY, s.id);
-            wombatPose = ''; // force sprite refresh
-            setWombatSprite(false, 'rest');
-            renderSkinsMenu();
-          });
-        }
+          } else {
+            previewSkinOverride = s;
+          }
+          companionWombat.classList.add('visible');
+          wombatPose = ''; // force sprite refresh
+          setWombatSprite(false, 'rest');
+          renderSkinsMenu();
+        });
         skinsMenu.appendChild(btn);
       }
     }
@@ -3041,6 +3049,12 @@
         extra = `<rect x="11" y="0" width="1" height="2" fill="#d92626"/><rect x="13" y="1" width="1" height="1" fill="#d92626"/>`;
       } else if (sk.id === 'golden' || gold) {
         extra = `<rect x="17" y="0" width="1" height="3" fill="#fff5b8"/><rect x="16" y="1" width="3" height="1" fill="#fff5b8"/><rect x="6" y="0" width="3" height="1" fill="#ffd94a"/>`;
+      } else if (sk.id === 'galaxy') {
+        extra = `<rect x="16" y="0" width="1" height="1" fill="#fff5b8"/><rect x="12" y="2" width="1" height="1" fill="#7fe0ff"/><rect x="2" y="1" width="1" height="1" fill="#fff5b8"/>`;
+      } else if (sk.id === 'sakura') {
+        extra = `<rect x="15" y="1" width="1" height="1" fill="#ffe0eb"/><rect x="17" y="3" width="1" height="1" fill="#ff9ebb"/><rect x="2" y="2" width="1" height="1" fill="#ffd1e1"/>`;
+      } else if (sk.id === 'emerald') {
+        extra = `<rect x="8" y="0" width="1" height="2" fill="#4ade80"/><rect x="9" y="0" width="2" height="1" fill="#86efac"/>`;
       }
 
       const blendGlow = sk.glow
