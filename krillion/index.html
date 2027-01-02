@@ -4284,17 +4284,6 @@
         const settleBob = Math.sin(p * Math.PI) * 16;
         sinkingPill.style.transform = `translate(calc(-50% + ${swayX.toFixed(1)}px), calc(-50% + ${(dropOffset + settleBob).toFixed(1)}px)) rotate(${tiltDeg.toFixed(2)}deg)`;
 
-        // Spawn a few rising wake bubbles behind the sinking answer
-        if (Math.random() < (isWombatTier ? 0.38 : 0.22)) {
-          pillWake.push({
-            x: width * 0.5 + swayX + (Math.random() - 0.5) * 110,
-            y: height * 0.5 + dropOffset + settleBob + (Math.random() - 0.5) * 16,
-            r: 2 + Math.random() * 4.5,
-            vy: -90 - Math.random() * (isWombatTier ? 240 : 120),
-            life: 1
-          });
-        }
-
         updateRulerUI(displayedDepth);
 
         if (p >= 1) {
