@@ -371,54 +371,24 @@
       animation: pop-in 0.22s steps(4, end);
     }
 
-    /* Compact pixelated question box with pixelated rounded corners */
+    /* Clean smooth-rounded question box (not pixelated) */
     .question-box-wrap {
       pointer-events: auto;
       width: min(500px, 88vw);
-      filter: drop-shadow(0 6px 0 rgba(2, 8, 18, 0.78));
+      filter: drop-shadow(0 10px 24px rgba(2, 8, 18, 0.55));
     }
 
     .question-box-border {
       background: color-mix(in srgb, #245b82 calc((1 - var(--depth) * 0.65) * 100%), #071726);
-      padding: 4px;
-      clip-path: polygon(
-        12px 0, calc(100% - 12px) 0,
-        calc(100% - 12px) 4px, calc(100% - 8px) 4px,
-        calc(100% - 8px) 8px, calc(100% - 4px) 8px,
-        calc(100% - 4px) 12px, 100% 12px,
-        100% calc(100% - 12px), calc(100% - 4px) calc(100% - 12px),
-        calc(100% - 4px) calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
-        calc(100% - 8px) calc(100% - 4px), calc(100% - 12px) calc(100% - 4px),
-        calc(100% - 12px) 100%, 12px 100%,
-        12px calc(100% - 4px), 8px calc(100% - 4px),
-        8px calc(100% - 8px), 4px calc(100% - 8px),
-        4px calc(100% - 12px), 0 calc(100% - 12px),
-        0 12px, 4px 12px,
-        4px 8px, 8px 8px,
-        8px 4px, 12px 4px
-      );
+      padding: 3px;
+      border-radius: 16px;
     }
 
     .question-box-inner {
       background: color-mix(in srgb, #061c36 calc((1 - var(--depth) * 0.8) * 100%), #01050c); /* deep dark blue */
       padding: 16px 20px 18px;
       text-align: center;
-      clip-path: polygon(
-        10px 0, calc(100% - 10px) 0,
-        calc(100% - 10px) 4px, calc(100% - 6px) 4px,
-        calc(100% - 6px) 6px, calc(100% - 4px) 6px,
-        calc(100% - 4px) 10px, 100% 10px,
-        100% calc(100% - 10px), calc(100% - 4px) calc(100% - 10px),
-        calc(100% - 4px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px),
-        calc(100% - 6px) calc(100% - 4px), calc(100% - 10px) calc(100% - 4px),
-        calc(100% - 10px) 100%, 10px 100%,
-        10px calc(100% - 4px), 6px calc(100% - 4px),
-        6px calc(100% - 6px), 4px calc(100% - 6px),
-        4px calc(100% - 10px), 0 calc(100% - 10px),
-        0 10px, 4px 10px,
-        4px 6px, 6px 6px,
-        6px 4px, 10px 4px
-      );
+      border-radius: 13px;
     }
 
     .prompt-counter {
@@ -514,10 +484,9 @@
       text-align: left;
       color: #eaf6ff;
       background: color-mix(in srgb, rgba(6, 26, 52, 0.92) calc((1 - var(--depth) * 0.8) * 100%), rgba(1, 5, 12, 0.96));
-      border: 3px solid color-mix(in srgb, #7ad2ff calc((1 - var(--depth) * 0.62) * 100%), #102a42);
-      box-shadow:
-        0 0 0 3px #031021,
-        0 7px 0 rgba(2, 8, 18, 0.78);
+      border: 2px solid color-mix(in srgb, #7ad2ff calc((1 - var(--depth) * 0.62) * 100%), #102a42);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(2, 8, 18, 0.5);
       outline: none;
       user-select: text;
     }
