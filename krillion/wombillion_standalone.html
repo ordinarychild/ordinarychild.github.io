@@ -5242,208 +5242,133 @@ window.KRILLION_QUESTIONS.push(
       settingsMenu.classList.toggle('open');
     });
 
-    // Smooth storybook vector wombat pet skins (not pixelated, cute 3D depth & unique pose per skin!)
+    // Original chunky 24x24 pixel-art wombat pet (simple pixels, distinct pose per skin!)
     function makeWombatSvg(gold, pose) {
       const sk = gold ? WOMBAT_SKINS[WOMBAT_SKINS.length - 1] : getActiveSkin();
       const { ear, body, edge: bodyEdge, top: topHi, nose, eye, glint, belly, leg, glow } = sk;
-      const svgOpen = `<svg viewBox="0 0 120 100" width="100%" height="100%" style="${glow}">`;
+      const svgOpen = `<svg viewBox="0 0 24 24" width="100%" height="100%" style="image-rendering:pixelated;shape-rendering:crispEdges;${glow}">`;
       const svgClose = `</svg>`;
 
       if (sk.id === 'trench') {
-        // Trench: smooth angled diving/swimming wombat with headlamp beam, 4 paddling paws & bubbles
+        // Trench: angled swimming pose + tiny cyan headlamp & bubbles
         return `${svgOpen}
-          <path d="M20 45 L1 32 L1 60 Z" fill="#7fe0ff" opacity="0.24"/>
-          <circle cx="96" cy="24" r="4" fill="#7fe0ff" opacity="0.55"/>
-          <circle cx="106" cy="14" r="2.5" fill="#e0f7ff" opacity="0.72"/>
-          <circle cx="102" cy="36" r="2.8" fill="#7fe0ff" opacity="0.4"/>
-          <g transform="rotate(14 60 52)">
-            <!-- Far ear & far legs -->
-            <ellipse cx="52" cy="33" rx="5.5" ry="5" fill="${leg}"/>
-            <ellipse cx="48" cy="70" rx="8" ry="4.5" transform="rotate(-22 48 70)" fill="${leg}" opacity="0.8"/>
-            <ellipse cx="81" cy="71" rx="8.5" ry="4.5" transform="rotate(24 81 71)" fill="${leg}" opacity="0.8"/>
-            <!-- Rounded body & head -->
-            <path d="M20 55 Q20 33 58 32 Q96 33 98 56 Q96 72 60 72 Q22 72 20 55 Z" fill="${body}"/>
-            <path d="M36 36 Q60 30 88 42 Q66 36 38 42 Z" fill="${topHi}" opacity="0.7"/>
-            <ellipse cx="60" cy="66" rx="26" ry="6.5" fill="${belly}" opacity="0.85"/>
-            <!-- Near ear -->
-            <ellipse cx="38" cy="35" rx="6" ry="5.2" fill="${ear}"/>
-            <ellipse cx="38" cy="35.5" rx="3" ry="2.6" fill="${topHi}" opacity="0.5"/>
-            <!-- Headlamp strap & glowing bulb -->
-            <path d="M27 40 Q38 35 48 39" stroke="#091b29" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <circle cx="27" cy="40" r="6" fill="#7fe0ff"/>
-            <circle cx="26" cy="39" r="2.6" fill="#ffffff"/>
-            <!-- Snout, broad nose & glossy eye -->
-            <ellipse cx="22" cy="54" rx="10" ry="7.5" fill="${topHi}" opacity="0.35"/>
-            <ellipse cx="18" cy="52" rx="5.8" ry="4.6" fill="${nose}"/>
-            <ellipse cx="16.8" cy="50.7" rx="1.8" ry="1.1" fill="${topHi}" opacity="0.45"/>
-            <circle cx="31" cy="48" r="4.2" fill="${eye}"/>
-            <circle cx="32.4" cy="46.6" r="1.6" fill="${glint}"/>
-            <!-- Near paddling paws & tail -->
-            <ellipse cx="41" cy="71" rx="9.5" ry="5" transform="rotate(-18 41 71)" fill="${bodyEdge}"/>
-            <ellipse cx="86" cy="72" rx="10.5" ry="5" transform="rotate(20 86 72)" fill="${bodyEdge}"/>
-            <circle cx="98" cy="55" r="3.8" fill="${ear}"/>
-          </g>
+          <rect x="1" y="9" width="2" height="2" fill="#7fe0ff" opacity="0.28"/>
+          <rect x="20" y="6" width="1" height="1" fill="#7fe0ff" opacity="0.8"/>
+          <rect x="21" y="9" width="1" height="1" fill="#ffffff" opacity="0.6"/>
+          <rect x="7" y="6" width="3" height="2" fill="${ear}"/>
+          <rect x="12" y="7" width="3" height="2" fill="${ear}"/>
+          <rect x="4" y="8" width="9" height="7" fill="${body}"/>
+          <rect x="9" y="10" width="10" height="7" fill="${body}"/>
+          <rect x="6" y="8" width="6" height="2" fill="${topHi}"/>
+          <rect x="4" y="9" width="2" height="2" fill="#7fe0ff"/>
+          <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
+          <rect x="5" y="10" width="2" height="2" fill="${eye}"/>
+          <rect x="6" y="10" width="1" height="1" fill="${glint}"/>
+          <rect x="7" y="15" width="9" height="2" fill="${belly}"/>
+          <rect x="6" y="15" width="3" height="2" fill="${leg}"/>
+          <rect x="16" y="17" width="4" height="2" fill="${leg}"/>
+          <rect x="19" y="12" width="1" height="2" fill="${ear}"/>
         ${svgClose}`;
       }
 
       if (sk.id === 'burrow') {
-        // Crystal: low crouching digger with glowing emerald crystals & raised digging paw
+        // Crystal: low digging crouch + raised paw & tiny green crystals on back
         return `${svgOpen}
-          <!-- Glowing crystal cluster on back -->
-          <polygon points="56,39 62,14 69,38" fill="#6ee7b7"/>
-          <polygon points="62,14 65,38 69,38" fill="#a7f3d0" opacity="0.55"/>
-          <polygon points="66,39 74,21 79,41" fill="#34d399"/>
-          <polygon points="49,42 54,26 59,40" fill="#10b981"/>
-          <!-- Far ear & far legs -->
-          <ellipse cx="47" cy="40" rx="5.5" ry="5" fill="${leg}"/>
-          <ellipse cx="77" cy="77" rx="8.5" ry="5" fill="${leg}" opacity="0.8"/>
-          <!-- Low hunched barrel body -->
-          <path d="M20 64 Q20 39 60 37 Q98 39 100 65 Q98 78 60 78 Q22 78 20 64 Z" fill="${body}"/>
-          <path d="M36 42 Q60 36 88 47 Q66 42 38 48 Z" fill="${topHi}" opacity="0.68"/>
-          <ellipse cx="60" cy="72" rx="28" ry="6.5" fill="${belly}" opacity="0.85"/>
-          <!-- Near ear -->
-          <ellipse cx="34" cy="42" rx="6" ry="5.2" fill="${ear}"/>
-          <ellipse cx="34" cy="42.5" rx="3" ry="2.6" fill="${topHi}" opacity="0.5"/>
-          <!-- Muzzle, broad nose & cute eye -->
-          <ellipse cx="24" cy="63" rx="10" ry="7.5" fill="${topHi}" opacity="0.35"/>
-          <ellipse cx="19" cy="62" rx="6.2" ry="4.8" fill="${nose}"/>
-          <ellipse cx="17.8" cy="60.6" rx="1.9" ry="1.1" fill="${topHi}" opacity="0.45"/>
-          <circle cx="33" cy="55" r="4.2" fill="${eye}"/>
-          <circle cx="34.4" cy="53.6" r="1.6" fill="${glint}"/>
-          <!-- Raised digging front paw & sturdy back paw -->
-          <ellipse cx="21" cy="74" rx="9" ry="5.5" transform="rotate(-24 21 74)" fill="${bodyEdge}"/>
-          <ellipse cx="83" cy="77" rx="10.5" ry="5.8" fill="${bodyEdge}"/>
-          <circle cx="14" cy="83" r="3" fill="#6ee7b7" opacity="0.85"/>
-          <circle cx="23" cy="86" r="2.2" fill="${bodyEdge}"/>
-          <circle cx="100" cy="62" r="3.8" fill="${ear}"/>
+          <rect x="12" y="5" width="2" height="4" fill="#6ee7b7"/>
+          <rect x="14" y="7" width="1" height="2" fill="#d1fae5"/>
+          <rect x="5" y="8" width="3" height="2" fill="${ear}"/>
+          <rect x="10" y="8" width="3" height="2" fill="${ear}"/>
+          <rect x="4" y="10" width="15" height="7" fill="${body}"/>
+          <rect x="3" y="12" width="2" height="4" fill="${bodyEdge}"/>
+          <rect x="7" y="10" width="10" height="2" fill="${topHi}"/>
+          <rect x="3" y="14" width="2" height="2" fill="${nose}"/>
+          <rect x="5" y="12" width="2" height="2" fill="${eye}"/>
+          <rect x="6" y="12" width="1" height="1" fill="${glint}"/>
+          <rect x="7" y="16" width="10" height="2" fill="${belly}"/>
+          <rect x="2" y="16" width="3" height="2" fill="${leg}"/>
+          <rect x="14" y="17" width="3" height="2" fill="${leg}"/>
+          <rect x="19" y="14" width="1" height="2" fill="${ear}"/>
         ${svgClose}`;
       }
 
       if (sk.id === 'obsidian') {
-        // Obsidian: sleek prowler with volcanic dorsal spikes & glowing red magma crack
+        // Obsidian: low prowling pose + volcanic back spikes & glowing red eye
         return `${svgOpen}
-          <polygon points="48,38 55,19 61,37" fill="#d92626"/>
-          <polygon points="62,36 70,17 76,36" fill="#d92626"/>
-          <polygon points="77,39 84,23 89,40" fill="#d92626"/>
-          <!-- Far ear & far legs -->
-          <polygon points="42,42 47,29 52,41" fill="${leg}"/>
-          <ellipse cx="38" cy="77" rx="8" ry="5" fill="${leg}" opacity="0.8"/>
-          <ellipse cx="78" cy="77" rx="8.5" ry="5" fill="${leg}" opacity="0.8"/>
-          <!-- Sleek prowling body -->
-          <path d="M18 62 Q21 37 62 35 Q102 37 103 62 Q100 76 62 76 Q20 76 18 62 Z" fill="${body}"/>
-          <path d="M36 41 Q66 35 90 43" stroke="${topHi}" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
-          <path d="M50 54 L60 59 L68 55 L79 62" stroke="#d92626" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <!-- Near ear -->
-          <polygon points="29,44 35,29 41,42" fill="${ear}"/>
-          <!-- Snout & glowing red eye -->
-          <ellipse cx="18" cy="59" rx="5.8" ry="4.6" fill="${nose}"/>
-          <ellipse cx="32" cy="52" rx="6" ry="2.8" fill="${eye}"/>
-          <circle cx="34" cy="52" r="1.4" fill="${glint}"/>
-          <ellipse cx="60" cy="70" rx="28" ry="6" fill="${belly}" opacity="0.85"/>
-          <ellipse cx="29" cy="77" rx="9.5" ry="5.6" transform="rotate(-12 29 77)" fill="${bodyEdge}"/>
-          <ellipse cx="87" cy="77" rx="10" ry="5.6" transform="rotate(14 87 77)" fill="${bodyEdge}"/>
-          <polygon points="101,56 111,53 103,63" fill="#d92626"/>
+          <rect x="9" y="7" width="2" height="2" fill="#d92626"/>
+          <rect x="13" y="7" width="2" height="2" fill="#d92626"/>
+          <rect x="17" y="8" width="1" height="2" fill="#d92626"/>
+          <rect x="5" y="7" width="3" height="2" fill="${ear}"/>
+          <rect x="10" y="7" width="2" height="2" fill="${ear}"/>
+          <rect x="3" y="9" width="17" height="7" fill="${body}"/>
+          <rect x="6" y="9" width="12" height="2" fill="${topHi}"/>
+          <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
+          <rect x="5" y="11" width="3" height="1" fill="${eye}"/>
+          <rect x="6" y="11" width="1" height="1" fill="${glint}"/>
+          <rect x="10" y="13" width="5" height="1" fill="#d92626"/>
+          <rect x="7" y="15" width="10" height="2" fill="${belly}"/>
+          <rect x="4" y="16" width="3" height="3" fill="${leg}"/>
+          <rect x="15" y="16" width="3" height="3" fill="${leg}"/>
+          <rect x="20" y="12" width="1" height="2" fill="#d92626"/>
         ${svgClose}`;
       }
 
       if (sk.id === 'frost') {
-        // Frost: smooth upright sitting wombat with snow-tipped ears & cozy blue scarf
+        // Frost: upright sitting pose + blue scarf
         return `${svgOpen}
-          <circle cx="24" cy="22" r="3" fill="#e0f4ff" opacity="0.82"/>
-          <circle cx="96" cy="20" r="2.5" fill="#e0f4ff" opacity="0.78"/>
-          <circle cx="102" cy="50" r="3" fill="#b4e6ff" opacity="0.65"/>
-          <!-- Snow-tipped ears -->
-          <ellipse cx="66" cy="24" rx="6.5" ry="5.8" fill="${leg}"/>
-          <path d="M60 22 Q66 17 72 22" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <ellipse cx="44" cy="24" rx="6.8" ry="5.8" fill="${ear}"/>
-          <path d="M38 22 Q44 17 50 22" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <!-- Upright rounded head & pear-shaped body -->
-          <ellipse cx="60" cy="68" rx="27" ry="20" fill="${body}"/>
-          <ellipse cx="56" cy="39" rx="22" ry="18" fill="${body}"/>
-          <ellipse cx="54" cy="64" rx="16" ry="12" fill="${topHi}" opacity="0.58"/>
-          <ellipse cx="56" cy="28" rx="14" ry="5" fill="${topHi}" opacity="0.62"/>
-          <!-- Broad nose & glossy eye -->
-          <ellipse cx="38" cy="43" rx="8" ry="6.5" fill="${topHi}" opacity="0.32"/>
-          <ellipse cx="34" cy="42" rx="5.8" ry="4.6" fill="${nose}"/>
-          <circle cx="48" cy="36" r="4.2" fill="${eye}"/>
-          <circle cx="49.5" cy="34.5" r="1.6" fill="${glint}"/>
-          <!-- Cozy winter scarf -->
-          <rect x="34" y="51" width="46" height="9" rx="4.5" fill="#1e6ba8"/>
-          <rect x="36" y="52.5" width="42" height="3" rx="1.5" fill="#4a9fd1"/>
-          <path d="M74 58 L82 72 L74 74 L68 59 Z" fill="#1e6ba8"/>
-          <!-- Sitting paws & fluffy tail -->
-          <ellipse cx="44" cy="86" rx="10" ry="5" fill="${bodyEdge}"/>
-          <ellipse cx="72" cy="86" rx="11" ry="5.5" fill="${bodyEdge}"/>
-          <circle cx="88" cy="70" r="6" fill="#ffffff"/>
+          <rect x="7" y="4" width="3" height="2" fill="${ear}"/>
+          <rect x="12" y="4" width="3" height="2" fill="${ear}"/>
+          <rect x="6" y="6" width="10" height="6" fill="${body}"/>
+          <rect x="8" y="6" width="6" height="2" fill="${topHi}"/>
+          <rect x="5" y="9" width="2" height="2" fill="${nose}"/>
+          <rect x="7" y="8" width="2" height="2" fill="${eye}"/>
+          <rect x="8" y="8" width="1" height="1" fill="${glint}"/>
+          <rect x="6" y="12" width="10" height="2" fill="#1e6ba8"/>
+          <rect x="15" y="13" width="2" height="3" fill="#4a9fd1"/>
+          <rect x="7" y="14" width="10" height="4" fill="${body}"/>
+          <rect x="6" y="18" width="3" height="2" fill="${leg}"/>
+          <rect x="13" y="18" width="4" height="2" fill="${leg}"/>
+          <rect x="17" y="15" width="2" height="2" fill="#ffffff"/>
         ${svgClose}`;
       }
 
       if (sk.id === 'golden') {
-        // Golden: proud royal strutting wombat with golden crown, red cape & sparkles
+        // Golden: proud strutting pose + crown, red cape & sparkles
         return `${svgOpen}
-          <path d="M96 10 L99 17 L106 20 L99 23 L96 30 L93 23 L86 20 L93 17 Z" fill="#fff5b8"/>
-          <path d="M22 18 L24 23 L29 25 L24 27 L22 32 L20 27 L15 25 L20 23 Z" fill="#ffe885"/>
-          <path d="M58 46 Q86 44 108 58 Q90 66 64 62 Z" fill="#d92626"/>
-          <path d="M62 50 Q84 49 102 58" stroke="#ff9e9e" stroke-width="2" fill="none" opacity="0.45"/>
-          <ellipse cx="58" cy="33" rx="6" ry="5.2" fill="${leg}"/>
-          <ellipse cx="38" cy="34" rx="6.2" ry="5.2" fill="${ear}"/>
-          <polygon points="36,30 40,14 48,22 54,12 60,22 66,15 66,30" fill="#ffd94a"/>
-          <circle cx="54" cy="24" r="3" fill="#d92626"/>
-          <ellipse cx="64" cy="64" rx="26" ry="18" fill="${body}"/>
-          <ellipse cx="46" cy="48" rx="22" ry="18" fill="${body}"/>
-          <ellipse cx="48" cy="36" rx="14" ry="5" fill="${topHi}" opacity="0.72"/>
-          <ellipse cx="62" cy="54" rx="16" ry="7" fill="${topHi}" opacity="0.58"/>
-          <ellipse cx="26" cy="50" rx="6" ry="4.6" fill="${nose}"/>
-          <circle cx="40" cy="44" r="4.2" fill="${eye}"/>
-          <circle cx="41.5" cy="42.5" r="1.6" fill="${glint}"/>
-          <ellipse cx="62" cy="76" rx="20" ry="6" fill="${belly}" opacity="0.82"/>
-          <ellipse cx="28" cy="74" rx="9" ry="5.5" transform="rotate(-18 28 74)" fill="${bodyEdge}"/>
-          <ellipse cx="76" cy="80" rx="10" ry="6" fill="${bodyEdge}"/>
-          <circle cx="91" cy="65" r="4" fill="${ear}"/>
+          <rect x="19" y="3" width="1" height="3" fill="#fff5b8"/>
+          <rect x="18" y="4" width="3" height="1" fill="#fff5b8"/>
+          <rect x="7" y="4" width="6" height="3" fill="#ffd94a"/>
+          <rect x="9" y="3" width="2" height="1" fill="#fff5b8"/>
+          <rect x="9" y="5" width="2" height="1" fill="#d92626"/>
+          <rect x="5" y="7" width="3" height="2" fill="${ear}"/>
+          <rect x="12" y="7" width="3" height="2" fill="${ear}"/>
+          <rect x="14" y="10" width="7" height="4" fill="#d92626"/>
+          <rect x="16" y="12" width="6" height="3" fill="#d92626"/>
+          <rect x="5" y="9" width="11" height="8" fill="${body}"/>
+          <rect x="7" y="9" width="7" height="3" fill="${topHi}"/>
+          <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
+          <rect x="5" y="10" width="2" height="2" fill="${eye}"/>
+          <rect x="6" y="10" width="1" height="1" fill="${glint}"/>
+          <rect x="7" y="15" width="8" height="2" fill="${belly}"/>
+          <rect x="3" y="15" width="3" height="2" fill="${leg}"/>
+          <rect x="13" y="17" width="3" height="2" fill="${leg}"/>
         ${svgClose}`;
       }
 
-      // Classic: adorable storybook stout wombat with 4 layered legs, arched back & soft snout shading
+      // Classic: exact original first 24x24 wombat pet
       return `${svgOpen}
-        <!-- Far ear & far legs for subtle 3D depth -->
-        <ellipse cx="45" cy="35" rx="5.5" ry="5" fill="${leg}"/>
-        <ellipse cx="45" cy="36" rx="2.6" ry="2.4" fill="${bodyEdge}"/>
-        <ellipse cx="44" cy="77" rx="8.5" ry="5.5" fill="${leg}" opacity="0.82"/>
-        <ellipse cx="76" cy="77" rx="8.8" ry="5.5" fill="${leg}" opacity="0.82"/>
-
-        <!-- Stout barrel-shaped body with gently arched wombat back -->
-        <path d="M16 61 Q15 41 34 36 Q48 31 66 29 Q94 28 103 49 Q106 66 95 75 Q80 80 60 80 Q34 80 21 74 Q16 70 16 61 Z" fill="${body}"/>
-        <!-- Warm rounded top fur highlight following the arched spine -->
-        <path d="M36 39 Q64 29 90 42 Q66 36 38 45 Z" fill="${topHi}" opacity="0.72"/>
-        <ellipse cx="40" cy="40" rx="10" ry="4.5" fill="${topHi}" opacity="0.45"/>
-        <!-- Soft shaded belly -->
-        <path d="M26 70 Q58 76 92 69 Q84 79 58 79 Q34 79 26 70 Z" fill="${belly}" opacity="0.88"/>
-
-        <!-- Cute rounded near ear -->
-        <ellipse cx="32" cy="37" rx="6.2" ry="5.4" fill="${ear}"/>
-        <ellipse cx="33" cy="38" rx="3.2" ry="2.8" fill="#d9b29a" opacity="0.55"/>
-
-        <!-- Soft chubby cheek & blunt muzzle -->
-        <ellipse cx="26" cy="59" rx="11" ry="8.5" fill="${topHi}" opacity="0.32"/>
-        <!-- Iconic broad rounded wombat nose -->
-        <ellipse cx="19" cy="58" rx="6.8" ry="5.5" fill="${nose}"/>
-        <ellipse cx="17.4" cy="56.4" rx="2.1" ry="1.3" fill="${topHi}" opacity="0.45"/>
-        <!-- Sweet gentle smile curve -->
-        <path d="M20 64 Q24 66 27 64" stroke="${nose}" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75"/>
-
-        <!-- Expressive glossy dark eye with double glint -->
-        <circle cx="32" cy="49" r="4.8" fill="${eye}"/>
-        <circle cx="33.6" cy="47.4" r="1.8" fill="${glint}"/>
-        <circle cx="30.6" cy="50.8" r="0.9" fill="${glint}" opacity="0.55"/>
-
-        <!-- Sturdy rounded near legs with tiny paw curves -->
-        <ellipse cx="33" cy="78" rx="10.2" ry="6" fill="${bodyEdge}"/>
-        <path d="M26 81 Q33 83 40 81" stroke="${leg}" stroke-width="2" stroke-linecap="round" fill="none"/>
-        <ellipse cx="86" cy="78" rx="10.8" ry="6.2" fill="${bodyEdge}"/>
-        <path d="M79 81 Q86 83 93 81" stroke="${leg}" stroke-width="2" stroke-linecap="round" fill="none"/>
-
-        <!-- Tiny stub tail tucked neatly on rump -->
-        <circle cx="104" cy="58" r="4.2" fill="${ear}"/>
+        <rect x="5" y="6" width="3" height="2" fill="${ear}"/>
+        <rect x="10" y="6" width="3" height="2" fill="${ear}"/>
+        <rect x="6" y="8" width="13" height="9" fill="${body}"/>
+        <rect x="4" y="9" width="16" height="7" fill="${body}"/>
+        <rect x="3" y="10" width="2" height="4" fill="${bodyEdge}"/>
+        <rect x="8" y="9" width="9" height="3" fill="${topHi}"/>
+        <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
+        <rect x="5" y="10" width="2" height="2" fill="${eye}"/>
+        <rect x="6" y="10" width="1" height="1" fill="${glint}"/>
+        <rect x="7" y="15" width="10" height="2" fill="${belly}"/>
+        <rect x="6" y="17" width="3" height="2" fill="${leg}"/>
+        <rect x="14" y="17" width="3" height="2" fill="${leg}"/>
+        <rect x="20" y="13" width="1" height="2" fill="${ear}"/>
       ${svgClose}`;
     }
 
