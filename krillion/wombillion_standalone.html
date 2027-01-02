@@ -6543,7 +6543,7 @@ window.KRILLION_QUESTIONS.push(
         const nowSec = performance.now() * 0.001;
         let targetX = width * 0.5;
         let targetY = height * 0.5;
-        let facing = 1;
+        let facing = -1;
         let moving = false;
         let wantGold = false;
 
@@ -6552,7 +6552,7 @@ window.KRILLION_QUESTIONS.push(
           wantGold = Boolean(pendingResultData && pendingResultData.rank.icon === 'wombatillion');
           targetX = width * 0.5 - Math.min(130, width * 0.24);
           targetY = height * 0.5 + 8;
-          facing = 1;
+          facing = -1;
         } else if (showingResult) {
           const cardRect = resultCard.getBoundingClientRect();
           const restX = (cardRect.width > 0 ? cardRect.left + 48 : width * 0.5 - 120);
@@ -6567,11 +6567,11 @@ window.KRILLION_QUESTIONS.push(
             targetY = restY;
             facing = Math.cos(settleElapsed * 3.0) >= 0 ? -1 : 1;
           } else {
-            // Lay down flat & still
+            // Lay down flat & still facing toward the middle
             moving = false;
             targetX = restX;
             targetY = restY + 4;
-            facing = 1;
+            facing = -1;
           }
         } else {
           // Idle during question: laying still right on top of the prompt/question box
@@ -6585,7 +6585,7 @@ window.KRILLION_QUESTIONS.push(
             targetX = width * 0.5 - Math.min(180, width * 0.3);
             targetY = height * 0.5;
           }
-          facing = 1;
+          facing = -1;
         }
 
         // Real leg animation frames when moving/walking/diving; tucked legs when laying down
