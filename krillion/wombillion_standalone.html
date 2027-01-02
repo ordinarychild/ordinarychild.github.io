@@ -5623,28 +5623,6 @@ window.KRILLION_QUESTIONS.push(
         ctx.fillRect(0, waterLine, width, seaHeight + 40);
       }
 
-      const zones = [0.28, 0.54, 0.78];
-      for (let i = 0; i < zones.length; i++) {
-        const y = Math.round(waterLine + zones[i] * seaHeight);
-        ctx.fillStyle = `rgba(122, 210, 255, ${0.06 - i * 0.012})`;
-        ctx.fillRect(0, y, width, 1);
-      }
-
-      for (let i = 0; i < 4; i++) {
-        const rayX = width * (0.16 + i * 0.24) + Math.sin(t * 0.28 + i) * 20;
-        const rayGrad = ctx.createLinearGradient(rayX, waterLine, rayX - 70, waterLine + seaHeight * 0.65);
-        rayGrad.addColorStop(0, 'rgba(155, 218, 255, 0.1)');
-        rayGrad.addColorStop(1, 'rgba(155, 218, 255, 0)');
-        ctx.fillStyle = rayGrad;
-        ctx.beginPath();
-        ctx.moveTo(rayX - 20, waterLine);
-        ctx.lineTo(rayX + 34, waterLine);
-        ctx.lineTo(rayX - 30, waterLine + seaHeight * 0.7);
-        ctx.lineTo(rayX - 110, waterLine + seaHeight * 0.7);
-        ctx.closePath();
-        ctx.fill();
-      }
-
       ctx.beginPath();
       ctx.moveTo(0, height);
       for (let x = 0; x <= width + 12; x += 10) {
