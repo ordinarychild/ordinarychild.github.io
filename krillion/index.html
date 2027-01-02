@@ -1338,28 +1338,9 @@
   <div id="sinking-pill" aria-hidden="true"></div>
   <div id="companion-wombat" aria-hidden="true"></div>
 
-  <div id="test-wrap" aria-label="Test rarity animations">
-    <div id="test-menu">
-      <button class="test-tier-btn rank-plankton" data-tier="plankton" type="button">Plankton (10)</button>
-      <button class="test-tier-btn rank-schooler" data-tier="schooler" type="button">Schooler (30)</button>
-      <button class="test-tier-btn rank-rare" data-tier="rare" type="button">Rare (60)</button>
-      <button class="test-tier-btn rank-wombat" data-tier="wombat" type="button">Deep Cut (85)</button>
-      <button class="test-tier-btn rank-wombatillion" data-tier="wombatillion" type="button">Wombillion (100)</button>
-      <div class="test-slider-wrap">
-        <div class="test-slider-label">
-          <span>DEPTH</span>
-          <span id="test-depth-val">0m</span>
-        </div>
-        <input id="test-depth-slider" type="range" min="0" max="5000" step="10" value="0" aria-label="Scroll ocean depth from 0 to 5000m" />
-      </div>
-      <div class="test-slider-wrap">
-        <div class="test-slider-label"><span>PREVIEW SKINS</span></div>
-        <div id="test-skins-list" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;"></div>
-      </div>
-    </div>
+  <div id="test-wrap" aria-label="Skins and settings">
     <div id="skins-menu"></div>
     <div style="display:flex;gap:6px;">
-      <button id="test-btn" type="button">TEST</button>
       <button id="skins-btn" type="button">SKINS</button>
       <button id="settings-btn" type="button">SETTINGS</button>
     </div>
@@ -1491,8 +1472,6 @@
     let wombatTilt = 0;
     let wombatInitialized = false;
     let wombatWakeTime = 0;
-    const testBtn = document.getElementById('test-btn');
-    const testMenu = document.getElementById('test-menu');
     const skinsBtn = document.getElementById('skins-btn');
     const skinsMenu = document.getElementById('skins-menu');
     const settingsBtn = document.getElementById('settings-btn');
@@ -1528,8 +1507,6 @@
       phase: Math.random() * Math.PI * 2,
       speed: 1.2 + Math.random() * 2.2
     }));
-    const testDepthSlider = document.getElementById('test-depth-slider');
-    const testDepthVal = document.getElementById('test-depth-val');
     let isTestPreview = false;
     let isTestScrubbing = false;
 
@@ -2531,77 +2508,8 @@
       }
     });
 
-    // TEST button: preview any rarity sinking animation on demand
-    const TEST_SAMPLES = {
-      plankton: 'eagle',
-      schooler: 'puffin',
-      rare: 'pickle fork',
-      wombat: 'pygmy deer',
-      wombatillion: 'nieuwjaarsrolletje'
-    };
-
-    testBtn.addEventListener('click', () => {
-      skinsMenu.classList.remove('open');
-      settingsMenu.classList.remove('open');
-      renderTestSkins();
-      testMenu.classList.toggle('open');
-    });
-
-    testMenu.querySelectorAll('.test-tier-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const key = btn.dataset.tier;
-        const rank = RANKS[key];
-        if (!rank || sinking) return;
-        isTestScrubbing = false;
-        testMenu.classList.remove('open');
-
-        isTestPreview = true;
-        timerActive = false;
-        showingResult = false;
-        descending = false;
-        startStage.classList.add('hidden');
-        gameStage.classList.add('visible');
-        questionWrap.style.display = 'none';
-        promptWrap.classList.add('hidden');
-        resultCard.classList.remove('visible');
-        summaryCard.classList.remove('visible');
-        depthRuler.classList.add('visible');
-        topDepth.classList.add('visible');
-        topScore.classList.add('visible');
-        progressBoxes.classList.add('visible');
-        if (settings.wombatPet && !companionWombat.classList.contains('visible')) {
-          wombatPose = '';
-          setWombatSprite(false, 'rest');
-          companionWombat.classList.add('visible');
-        }
-        mainTitle.classList.add('sunk');
-
-        const depthGained = rank.points * 10;
-        sinkStartDepth = totalDepth;
-        sinkTargetDepth = Math.min(7000, totalDepth + depthGained);
-        depthDarkenTarget = Math.min(1, sinkTargetDepth / 7000);
-
-        const sample = TEST_SAMPLES[key] || rank.label;
-        pendingResultData = { raw: sample, timedOut: false, rank, depthGained };
-
-        sinkingPill.textContent = `"${sample}"`;
-        sinkingPill.className = `visible ${rank.className}`;
-        sinkVignette.className = key === 'wombat' ? 'wombat' : (key === 'wombatillion' ? 'wombatillion' : '');
-
-        sinking = true;
-        sinkElapsed = 0;
-        if (key === 'plankton') sinkDuration = 2.8;
-        else if (key === 'schooler') sinkDuration = 2.9;
-        else if (key === 'rare') sinkDuration = 3.2;
-        else if (key === 'wombat') sinkDuration = 3.2;
-        else sinkDuration = 3.5;
-      });
-    });
-
     function applyScrubDepth(val) {
       val = Math.max(0, Math.min(7000, Math.round(val)));
-      testDepthSlider.value = String(Math.min(5000, val));
-      testDepthVal.textContent = `${val.toLocaleString()}m`;
       isTestScrubbing = true;
       sinking = false;
       descending = false;
@@ -2640,11 +2548,6 @@
       }
       updateRulerUI(val);
     }
-
-    // TEST depth slider
-    testDepthSlider.addEventListener('input', () => {
-      applyScrubDepth(Number(testDepthSlider.value));
-    });
 
     // Drag directly on the right-side grey depth ruler to change depth (0m - 7000m)
     let draggingRuler = false;
@@ -2845,7 +2748,6 @@
 
     let activeSkinId = localStorage.getItem(SKIN_KEY) || 'classic';
     let previewSkinOverride = null;
-    const testSkinsList = document.getElementById('test-skins-list');
 
     function getActiveSkin() {
       if (previewSkinOverride) return previewSkinOverride;
@@ -2853,30 +2755,6 @@
       const found = WOMBAT_SKINS.find(s => s.id === activeSkinId && prDepth >= s.unlock);
       return found || WOMBAT_SKINS[0];
     }
-
-    function renderTestSkins() {
-      if (!testSkinsList) return;
-      testSkinsList.innerHTML = '';
-      for (const s of WOMBAT_SKINS) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'skin-btn' + (getActiveSkin().id === s.id ? ' active' : '');
-        btn.style.fontSize = '6px';
-        btn.style.padding = '5px 6px';
-        btn.textContent = s.name;
-        btn.addEventListener('click', () => {
-          previewSkinOverride = s;
-          if (!companionWombat.classList.contains('visible')) {
-            companionWombat.classList.add('visible');
-          }
-          wombatPose = '';
-          setWombatSprite(false, 'rest');
-          renderTestSkins();
-        });
-        testSkinsList.appendChild(btn);
-      }
-    }
-    renderTestSkins();
 
     function renderSkinsMenu() {
       const prDepth = getPR().depth;
@@ -2902,7 +2780,6 @@
     }
 
     skinsBtn.addEventListener('click', () => {
-      testMenu.classList.remove('open');
       settingsMenu.classList.remove('open');
       renderSkinsMenu();
       skinsMenu.classList.toggle('open');
@@ -3069,7 +2946,6 @@
     });
 
     settingsBtn.addEventListener('click', () => {
-      testMenu.classList.remove('open');
       skinsMenu.classList.remove('open');
       renderSettingsMenu();
       settingsMenu.classList.toggle('open');
