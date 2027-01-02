@@ -5242,134 +5242,69 @@ window.KRILLION_QUESTIONS.push(
       settingsMenu.classList.toggle('open');
     });
 
-    // Original chunky 24x24 pixel-art wombat pet (simple pixels, distinct pose per skin!)
+    // Pixel-art wombat pet traced directly from wombatimageforkrilliongame.png (32x26 grid, all skins recolored!)
+    const WOMBAT_REF_GRID = [
+      "......11........................",
+      ".....0331....000................",
+      ".....33220..13431...............",
+      "....23221111344322222...........",
+      "....1311233244212344422.........",
+      "...02433333344123344333322......",
+      "...2443333334413223333333322....",
+      "..24443344334333023333333322....",
+      ".1444444333333321222332222222...",
+      ".34444433333333211222222222220..",
+      ".34233333333333311222222233221..",
+      ".31N133EEE333332212222233332110.",
+      "31NNN23EEE333322212232333222132.",
+      "21N00233E3333222212332222221233.",
+      "10000233333322221133322221123320",
+      ".2NN0233232222111133322211333221",
+      ".N122222222211111333222213333221",
+      "...11222111111102332222133333221",
+      ".....111111111022332201133332211",
+      "......0110000122222220113333221.",
+      "......1211001122222211122222221.",
+      "......33211..123322111002222211.",
+      ".....333211..133322100001111110.",
+      "....222211..1333221...02222210..",
+      ".....00.0..13332211...1202101...",
+      "............222.10.............."
+    ];
+
     function makeWombatSvg(gold, pose) {
       const sk = gold ? WOMBAT_SKINS[WOMBAT_SKINS.length - 1] : getActiveSkin();
-      const { ear, body, edge: bodyEdge, top: topHi, nose, eye, glint, belly, leg, glow } = sk;
-      const svgOpen = `<svg viewBox="0 0 24 24" width="100%" height="100%" style="image-rendering:pixelated;shape-rendering:crispEdges;${glow}">`;
-      const svgClose = `</svg>`;
+      const palette = sk.id === 'classic'
+        ? { '0': '#4a3222', '1': '#946a4b', '2': '#bc9170', '3': '#d6ae8c', '4': '#f0d3b6', 'N': '#38322e', 'E': '#14100d' }
+        : { '0': sk.leg, '1': sk.ear, '2': sk.body, '3': sk.top, '4': sk.glint, 'N': sk.nose, 'E': sk.eye };
 
+      let rects = '';
+      for (let y = 0; y < WOMBAT_REF_GRID.length; y++) {
+        const row = WOMBAT_REF_GRID[y];
+        let x = 0;
+        while (x < row.length) {
+          const ch = row[x];
+          if (ch === '.') { x++; continue; }
+          let end = x + 1;
+          while (end < row.length && row[end] === ch) end++;
+          rects += `<rect x="${x}" y="${y}" width="${end - x}" height="1" fill="${palette[ch]}"/>`;
+          x = end;
+        }
+      }
+
+      // Optional subtle skin flair on top of the exact adorable wombat shape
+      let extra = '';
       if (sk.id === 'trench') {
-        // Trench: angled swimming pose + tiny cyan headlamp & bubbles
-        return `${svgOpen}
-          <rect x="1" y="9" width="2" height="2" fill="#7fe0ff" opacity="0.28"/>
-          <rect x="20" y="6" width="1" height="1" fill="#7fe0ff" opacity="0.8"/>
-          <rect x="21" y="9" width="1" height="1" fill="#ffffff" opacity="0.6"/>
-          <rect x="7" y="6" width="3" height="2" fill="${ear}"/>
-          <rect x="12" y="7" width="3" height="2" fill="${ear}"/>
-          <rect x="4" y="8" width="9" height="7" fill="${body}"/>
-          <rect x="9" y="10" width="10" height="7" fill="${body}"/>
-          <rect x="6" y="8" width="6" height="2" fill="${topHi}"/>
-          <rect x="4" y="9" width="2" height="2" fill="#7fe0ff"/>
-          <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
-          <rect x="5" y="10" width="2" height="2" fill="${eye}"/>
-          <rect x="6" y="10" width="1" height="1" fill="${glint}"/>
-          <rect x="7" y="15" width="9" height="2" fill="${belly}"/>
-          <rect x="6" y="15" width="3" height="2" fill="${leg}"/>
-          <rect x="16" y="17" width="4" height="2" fill="${leg}"/>
-          <rect x="19" y="12" width="1" height="2" fill="${ear}"/>
-        ${svgClose}`;
+        extra = `<rect x="2" y="8" width="3" height="2" fill="#7fe0ff"/><rect x="3" y="8" width="1" height="1" fill="#ffffff"/>`;
+      } else if (sk.id === 'burrow') {
+        extra = `<rect x="19" y="1" width="2" height="3" fill="#6ee7b7"/><rect x="21" y="2" width="1" height="2" fill="#d1fae5"/>`;
+      } else if (sk.id === 'obsidian') {
+        extra = `<rect x="17" y="1" width="2" height="2" fill="#d92626"/><rect x="21" y="2" width="2" height="2" fill="#d92626"/>`;
+      } else if (sk.id === 'golden' || gold) {
+        extra = `<rect x="27" y="1" width="1" height="3" fill="#fff5b8"/><rect x="26" y="2" width="3" height="1" fill="#fff5b8"/><rect x="10" y="0" width="4" height="2" fill="#ffd94a"/>`;
       }
 
-      if (sk.id === 'burrow') {
-        // Crystal: low digging crouch + raised paw & tiny green crystals on back
-        return `${svgOpen}
-          <rect x="12" y="5" width="2" height="4" fill="#6ee7b7"/>
-          <rect x="14" y="7" width="1" height="2" fill="#d1fae5"/>
-          <rect x="5" y="8" width="3" height="2" fill="${ear}"/>
-          <rect x="10" y="8" width="3" height="2" fill="${ear}"/>
-          <rect x="4" y="10" width="15" height="7" fill="${body}"/>
-          <rect x="3" y="12" width="2" height="4" fill="${bodyEdge}"/>
-          <rect x="7" y="10" width="10" height="2" fill="${topHi}"/>
-          <rect x="3" y="14" width="2" height="2" fill="${nose}"/>
-          <rect x="5" y="12" width="2" height="2" fill="${eye}"/>
-          <rect x="6" y="12" width="1" height="1" fill="${glint}"/>
-          <rect x="7" y="16" width="10" height="2" fill="${belly}"/>
-          <rect x="2" y="16" width="3" height="2" fill="${leg}"/>
-          <rect x="14" y="17" width="3" height="2" fill="${leg}"/>
-          <rect x="19" y="14" width="1" height="2" fill="${ear}"/>
-        ${svgClose}`;
-      }
-
-      if (sk.id === 'obsidian') {
-        // Obsidian: low prowling pose + volcanic back spikes & glowing red eye
-        return `${svgOpen}
-          <rect x="9" y="7" width="2" height="2" fill="#d92626"/>
-          <rect x="13" y="7" width="2" height="2" fill="#d92626"/>
-          <rect x="17" y="8" width="1" height="2" fill="#d92626"/>
-          <rect x="5" y="7" width="3" height="2" fill="${ear}"/>
-          <rect x="10" y="7" width="2" height="2" fill="${ear}"/>
-          <rect x="3" y="9" width="17" height="7" fill="${body}"/>
-          <rect x="6" y="9" width="12" height="2" fill="${topHi}"/>
-          <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
-          <rect x="5" y="11" width="3" height="1" fill="${eye}"/>
-          <rect x="6" y="11" width="1" height="1" fill="${glint}"/>
-          <rect x="10" y="13" width="5" height="1" fill="#d92626"/>
-          <rect x="7" y="15" width="10" height="2" fill="${belly}"/>
-          <rect x="4" y="16" width="3" height="3" fill="${leg}"/>
-          <rect x="15" y="16" width="3" height="3" fill="${leg}"/>
-          <rect x="20" y="12" width="1" height="2" fill="#d92626"/>
-        ${svgClose}`;
-      }
-
-      if (sk.id === 'frost') {
-        // Frost: upright sitting pose + blue scarf
-        return `${svgOpen}
-          <rect x="7" y="4" width="3" height="2" fill="${ear}"/>
-          <rect x="12" y="4" width="3" height="2" fill="${ear}"/>
-          <rect x="6" y="6" width="10" height="6" fill="${body}"/>
-          <rect x="8" y="6" width="6" height="2" fill="${topHi}"/>
-          <rect x="5" y="9" width="2" height="2" fill="${nose}"/>
-          <rect x="7" y="8" width="2" height="2" fill="${eye}"/>
-          <rect x="8" y="8" width="1" height="1" fill="${glint}"/>
-          <rect x="6" y="12" width="10" height="2" fill="#1e6ba8"/>
-          <rect x="15" y="13" width="2" height="3" fill="#4a9fd1"/>
-          <rect x="7" y="14" width="10" height="4" fill="${body}"/>
-          <rect x="6" y="18" width="3" height="2" fill="${leg}"/>
-          <rect x="13" y="18" width="4" height="2" fill="${leg}"/>
-          <rect x="17" y="15" width="2" height="2" fill="#ffffff"/>
-        ${svgClose}`;
-      }
-
-      if (sk.id === 'golden') {
-        // Golden: proud strutting pose + crown, red cape & sparkles
-        return `${svgOpen}
-          <rect x="19" y="3" width="1" height="3" fill="#fff5b8"/>
-          <rect x="18" y="4" width="3" height="1" fill="#fff5b8"/>
-          <rect x="7" y="4" width="6" height="3" fill="#ffd94a"/>
-          <rect x="9" y="3" width="2" height="1" fill="#fff5b8"/>
-          <rect x="9" y="5" width="2" height="1" fill="#d92626"/>
-          <rect x="5" y="7" width="3" height="2" fill="${ear}"/>
-          <rect x="12" y="7" width="3" height="2" fill="${ear}"/>
-          <rect x="14" y="10" width="7" height="4" fill="#d92626"/>
-          <rect x="16" y="12" width="6" height="3" fill="#d92626"/>
-          <rect x="5" y="9" width="11" height="8" fill="${body}"/>
-          <rect x="7" y="9" width="7" height="3" fill="${topHi}"/>
-          <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
-          <rect x="5" y="10" width="2" height="2" fill="${eye}"/>
-          <rect x="6" y="10" width="1" height="1" fill="${glint}"/>
-          <rect x="7" y="15" width="8" height="2" fill="${belly}"/>
-          <rect x="3" y="15" width="3" height="2" fill="${leg}"/>
-          <rect x="13" y="17" width="3" height="2" fill="${leg}"/>
-        ${svgClose}`;
-      }
-
-      // Classic: exact original first 24x24 wombat pet
-      return `${svgOpen}
-        <rect x="5" y="6" width="3" height="2" fill="${ear}"/>
-        <rect x="10" y="6" width="3" height="2" fill="${ear}"/>
-        <rect x="6" y="8" width="13" height="9" fill="${body}"/>
-        <rect x="4" y="9" width="16" height="7" fill="${body}"/>
-        <rect x="3" y="10" width="2" height="4" fill="${bodyEdge}"/>
-        <rect x="8" y="9" width="9" height="3" fill="${topHi}"/>
-        <rect x="3" y="12" width="2" height="2" fill="${nose}"/>
-        <rect x="5" y="10" width="2" height="2" fill="${eye}"/>
-        <rect x="6" y="10" width="1" height="1" fill="${glint}"/>
-        <rect x="7" y="15" width="10" height="2" fill="${belly}"/>
-        <rect x="6" y="17" width="3" height="2" fill="${leg}"/>
-        <rect x="14" y="17" width="3" height="2" fill="${leg}"/>
-        <rect x="20" y="13" width="1" height="2" fill="${ear}"/>
-      ${svgClose}`;
+      return `<svg viewBox="0 0 32 26" width="100%" height="100%" style="image-rendering:pixelated;shape-rendering:crispEdges;${sk.glow}">${extra}${rects}</svg>`;
     }
 
     let wombatAnimTimer = 0;
